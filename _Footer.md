@@ -1,1 +1,1 @@
-[API Documentation](https://docs.blockfrost.io/)
+[blockfrost.io](https://blockfrost.io/) | [API Documentation](https://docs.blockfrost.io/) | [NuGet Packages](https://www.nuget.org/profiles/blockfrost-io)
