@@ -1,4 +1,10 @@
-## All paths in a list
+## Source 
+
+Current Version: `v0.1.26`
+
+Repository: [blockfrost/openapi](https://github.com/blockfrost/openapi)
+
+## Appendix A: All paths in a list
 ```txt
 /
 /health
