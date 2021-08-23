@@ -1,5 +1,3 @@
-## Release and Deployment Process
-
 We develop on feature and bug branches and merge into `staging`. 
 
 ### Release

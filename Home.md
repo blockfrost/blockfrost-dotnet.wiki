@@ -2,7 +2,7 @@
 
 We're excited you're here and hope you'll find these resources helpful.
 
-### You might want to start here...
+### Overview
 
 | Doc | Overview |
 |--|--|
@@ -10,7 +10,7 @@ We're excited you're here and hope you'll find these resources helpful.
 | [Development Machine Setup](./03-development-machine-setup.md) | Development machine setup for this project |
 | [Accounts](./04-accounts.md) | Accounts you will need access to |
 
-### blockfrost-dotnet Team
+### Team
 
 | Member       | Role        | Contact                          |
 |--------------|-------------|----------------------------------|

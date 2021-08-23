@@ -1,5 +1,3 @@
-## Source
-
 Repository: [blockfrost/openapi](https://github.com/blockfrost/openapi)
 
 Current Version: `v0.1.26`

@@ -1,5 +1,3 @@
-# blockfrost-dotnet Software Architecture
-
 We plan to build the application using IoC paradigms.
 
 ## Architecture Diagram
