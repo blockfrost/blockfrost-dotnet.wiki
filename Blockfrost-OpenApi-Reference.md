@@ -1,10 +1,11 @@
-## Source 
+## Source
 
 Repository: [blockfrost/openapi](https://github.com/blockfrost/openapi)
 
 Current Version: `v0.1.26`
 
 ## Appendix A: All paths in a list
+
 ```txt
 /
 /health
