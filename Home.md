@@ -1,6 +1,6 @@
 👋👋 Welcome to the blockfrost-dotnet wiki.
 
-We're excited you're here and hope you'll find these resources helpful.
+We're excited you're here and hope you'll find these resources helpful. If you are looking for a `Get Started` page, check out the [README](https://github.com/blockfrost/blockfrost-dotnet/README.md)
 
 ### Overview
 
