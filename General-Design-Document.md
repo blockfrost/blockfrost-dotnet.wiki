@@ -1,5 +1,3 @@
-# blockfrost-dotnet Design Document
-
 ## Introduction
 
 ### Rationale
