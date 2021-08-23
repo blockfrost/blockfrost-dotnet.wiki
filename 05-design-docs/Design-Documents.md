@@ -6,8 +6,8 @@
 
 | Document                      | Details                                                   | Status                     |
 |-------------------------------|-----------------------------------------------------------|----------------------------|
-| [General](./general.md)       | Documents the general setup of the repo | Implemented |
-| [Services](./services.md)     | Documents the service architecture | WIP |
-| [Models](./models.md)         | Documents the models architecture | WIP |
-| [Extensions](./extensions.md) | Documents the extensions architecture | WIP |
-| [Template](./template.md)     | A template for documenting design for a technical problem | Archived |
+| [General](./03-design-docs/General.md)       | Documents the general setup of the repo | Implemented |
+| [Services](./03-design-docs/Services.md)     | Documents the service architecture | WIP |
+| [Models](./03-design-docs/Models.md)         | Documents the models architecture | WIP |
+| [Extensions](./03-design-docs/Extensions.md) | Documents the extensions architecture | WIP |
+| [Template](./03-design-docs/Template.md)     | A template for documenting design for a technical problem | Archived |
