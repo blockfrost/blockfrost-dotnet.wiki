@@ -4,8 +4,8 @@
 
 | Document                      | Details                                                   | Status                     |
 |-------------------------------|-----------------------------------------------------------|----------------------------|
-| [General](./05-design-docs/General.md)       | Documents the general setup of the repo | Implemented |
-| [Services](./05-design-docs/Services.md)     | Documents the service architecture | WIP |
-| [Models](./05-design-docs/Models.md)         | Documents the models architecture | WIP |
-| [Extensions](./05-design-docs/Extensions.md) | Documents the extensions architecture | WIP |
-| [Template](./05-design-docs/Template.md)     | A template for documenting design for a technical problem | Archived |
+| [General](./05-design-docs/General)       | Documents the general setup of the repo | Implemented |
+| [Services](./05-design-docs/Services)     | Documents the service architecture | WIP |
+| [Models](./05-design-docs/Models)         | Documents the models architecture | WIP |
+| [Extensions](./05-design-docs/Extensions) | Documents the extensions architecture | WIP |
+| [Template](./05-design-docs/Template)     | A template for documenting design for a technical problem | Archived |
