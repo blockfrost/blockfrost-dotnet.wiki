@@ -4,7 +4,7 @@
 
 | Document                      | Details                                                   | Status                     |
 |-------------------------------|-----------------------------------------------------------|----------------------------|
-| [General](./General)       | Documents the general setup of the repo | Implemented |
+| [General](./General-Design-Document)       | Documents the general setup of the repo | Implemented |
 | [Services](./Services)     | Documents the service architecture | WIP |
 | [Models](./Models)         | Documents the models architecture | WIP |
 | [Extensions](./Extensions) | Documents the extensions architecture | WIP |
