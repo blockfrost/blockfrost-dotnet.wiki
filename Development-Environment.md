@@ -31,7 +31,7 @@ Refer to this [link](https://docs.github.com/en/free-pro-team@latest/github/auth
 
 [Fork the repository](https://github.com/blockfrost/blockfrost-dotnet/fork) and clone it using the following command.
 
-```sh
+```
 git clone git@github.com:<your-github-user>/blockfrost-dotnet.git
 ```
 
@@ -39,7 +39,7 @@ git clone git@github.com:<your-github-user>/blockfrost-dotnet.git
 
 Build the application using the following command.
 
-```sh
+```
 dotnet build
 ```
 
@@ -47,6 +47,6 @@ dotnet build
 
 Test the application using the following command.
 
-```sh
+```
 dotnet test
 ```
