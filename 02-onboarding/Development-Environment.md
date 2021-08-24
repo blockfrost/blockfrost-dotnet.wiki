@@ -6,10 +6,8 @@ Make sure you have configured your user with Git. This information will be used 
 
 ```
 git config --global user.name "Your Fullname"
-git config --global user.email "Your Xebia Email"
+git config --global user.email "Your  Email"
 ```
-
-Windows users should use Git bash for better command-line experience.
 
 If you are not well-versed with Git then you can read the [tutorial](https://github.com/shekhargulati/git-the-missing-tutorial).
 
