@@ -7,7 +7,7 @@ Make sure the following environment variables are configured on your local machi
 |Key|Supported values|
 |-|-|
 |`NETCORE_ENVIRONMENT`|`development`, `staging`, `production`||
-|`BFCLI_API_KEY`| `<BLOCKFROST_PROJECT_ID>` |
+|`BFCLI_API_KEY`| <https://blockfrost.io/dashboard> |
 |`BFCLI_NETWORK`|`mainnet`, `testnet` `ipfs` |
 
 ## Git
