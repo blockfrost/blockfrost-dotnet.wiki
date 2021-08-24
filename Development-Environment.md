@@ -21,6 +21,7 @@ Clone the application using the following command.
 
 ```
 git clone git@github.com:blockfrost/blockfrost-dotnet.git
+cd blockfrost-dotnet
 ```
 
 ## Building the application
@@ -29,4 +30,12 @@ To build the application please run following command.
 
 ```
 dotnet build
+```
+
+## Testing the application
+
+To test the application use the following command.
+
+```
+dotnet test
 ```
