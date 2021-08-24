@@ -2,7 +2,7 @@
 
 If you are looking for a `Get Started` page, check out the [README](https://github.com/blockfrost/blockfrost-dotnet/#usage) 🚀
 
-### Overview
+### Quickstart
 
 | Doc | Overview |
 |--|--|
