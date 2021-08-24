@@ -27,19 +27,19 @@ If you are not well-versed with Git then you can read the [tutorial](https://git
 
 Refer to this [link](https://docs.github.com/en/free-pro-team@latest/github/authenticating-to-github/connecting-to-github-with-ssh) to setup SSH for your Github account.
 
-## Clone the application
+### Clone the application
 
-Clone the application using the following command.
+[Fork the repository](https://github.com/blockfrost/blockfrost-dotnet/fork) and clone it using the following command.
 
-```
-git clone git@github.com:blockfrost/blockfrost-dotnet.git
+```sh
+git clone git@github.com:<your-github-user>/blockfrost-dotnet.git
 ```
 
 ## Building the application
 
 Build the application using the following command.
 
-```
+```sh
 dotnet build
 ```
 
@@ -47,6 +47,6 @@ dotnet build
 
 Test the application using the following command.
 
-```
+```sh
 dotnet test
 ```
