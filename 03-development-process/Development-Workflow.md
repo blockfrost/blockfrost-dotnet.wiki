@@ -1,6 +1,10 @@
-The application is developed using modified Feature model. Developers cannot commit to **main** or **staging (default)** branch.  All features are developed in feature branches. A feature can then be merged into `staging` using Pull/merge request.
+`blockfrost-dotnet` uses a [feature driven development](https://medium.com/@dilshan.t/git-feature-driven-development-fdd-c96d73db4fb0) process. 
 
-All branches must be named using the following conventions :
+### Contribute
+
+Developers **cannot** commit to `main` or `staging (default)`. New features are developed on feature branches and merged into `staging` using Pull Requests. 
+
+All branches should be named using the following conventions:
 
 - `feat/issue-{number}` : use for application new features
 - `bug/issue-{number}` : use for fixing application bugs / issues
@@ -31,3 +35,8 @@ All branches must be named using the following conventions :
 - [ ] I have added tests that prove my fix is effective or that my feature works
 - [ ] New and existing unit tests pass locally with my changes
 - [ ] Any dependent changes have been merged and published in downstream modules
+
+### Releases
+
+Release planning is done using [version milestones](https://github.com/blockfrost/blockfrost-dotnet/milestones). When `staging` reaches a milestone, the branch is merged into `main` and tagged to trigger the deployment builds.
+
