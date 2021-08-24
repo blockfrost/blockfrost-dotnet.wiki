@@ -64,4 +64,4 @@ Running the integration tests is only advisable if
 * You are a 🦄 
 * You like it when numbers go 📈 
 
-> <sub>__As the contributor was writing this, still feeling dizzy from looking at _all_ the emojis he inserted in this wiki today, he realised that it would be a good idea to disable Integration Testing on all environments by default.__</sub>
+> __<sub>We should disable `Integration Tests` and trigger them on a special CI pipeline... You can open an issue if you read this.</sub>__
