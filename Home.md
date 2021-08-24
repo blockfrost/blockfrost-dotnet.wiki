@@ -4,7 +4,7 @@
 
 If you are looking for a `Get Started` page, check out the [README](https://github.com/blockfrost/blockfrost-dotnet/#usage) 🚀
 
-# Quickstart
+* Quickstart
 
 | Doc | Overview |
 |--|--|
@@ -12,7 +12,7 @@ If you are looking for a `Get Started` page, check out the [README](https://gith
 | [Setup][link-setup] | Development machine setup for this project |
 | [Workflow][link-workflow] | A brief summary of our development workflow  |
 
-# Team
+* Team
 
 | Member       | Role        | Contact                          |
 |--------------|-------------|----------------------------------|
