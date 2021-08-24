@@ -10,7 +10,7 @@ Make sure the following environment variables are configured on your local machi
 |`BFCLI_API_KEY`| <https://blockfrost.io/dashboard> |
 |`BFCLI_NETWORK`|`mainnet`, `testnet` `ipfs` |
 
-## Git
+## Git setup
 
 ### Git command-line configuration
 
@@ -33,20 +33,24 @@ Refer to this [link](https://docs.github.com/en/free-pro-team@latest/github/auth
 
 ```
 git clone git@github.com:<your-github-user>/blockfrost-dotnet.git
+cd blockfrost-dotnet/
+git status
 ```
 
-## Building the application
+## dotnet CLI
 
-Build the application using the following command.
+### Check your dotnet version
+
+```sh
+$ dotnet --version
+5.0.400
+```
+
+Verify the output meets the [requirements](https://github.com/blockfrost/blockfrost-dotnet/wiki/Tools)
+
+### Build and test
 
 ```
 dotnet build
-```
-
-## Testing the application
-
-Test the application using the following command.
-
-```
-dotnet test
+dotnet test --no-build --filter FullyQualifiedName!~Integration
 ```
