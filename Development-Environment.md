@@ -4,11 +4,11 @@ All developers should have [tools](./01-tools) mentioned here installed on their
 
 Make sure the following environment variables are configured on your local machine
 
-|Key|Value|Supported values|
-|-|-|-|
+|Key|Supported values|
+|-|-|
 |`NETCORE_ENVIRONMENT`|`development`, `staging`, `production`||
-|`BFCLI_API_KEY`|`<YOUR_PROJECT_ID>`| any string |
-|`BFCLI_NETWORK`|`<NETWORK_OF_YOUR_PROJECT>`|`mainnet`, `testnet` `ipfs` |
+|`BFCLI_API_KEY`| `<BLOCKFROST_PROJECT_ID>` |
+|`BFCLI_NETWORK`|`mainnet`, `testnet` `ipfs` |
 
 ## Git
 
