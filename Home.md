@@ -6,9 +6,9 @@ If you are looking for a `Get Started` page, check out the [README](https://gith
 
 | Doc | Overview |
 |--|--|
-| [Tools](./Tools.md) | Tools you will need to install on your machine |
-| [Setup](./Development-Environment.md) | Development machine setup for this project |
-| [Workflow](./Development-Workflow.md) | A brief summary of our development workflow  |
+| [Tools][link-tools] | Tools you will need to install on your machine |
+| [Setup][link-setup] | Development machine setup for this project |
+| [Workflow][link-workflow] | A brief summary of our development workflow  |
 
 ### Team
 
@@ -21,3 +21,6 @@ If you are looking for a `Get Started` page, check out the [README](https://gith
 
 [link-wiki]:https://en.wikipedia.org/wiki/Ada_Lovelace
 [link-tweakch]:https://discord.com
+[link-tools]:https://github.com/blockfrost/blockfrost-dotnet/wiki/Tools
+[link-setup]:https://github.com/blockfrost/blockfrost-dotnet/wiki/Development-Environment
+[link-workflow]:https://github.com/blockfrost/blockfrost-dotnet/wiki/Development-Workflow
