@@ -50,7 +50,18 @@ Verify the output meets the [requirements](https://github.com/blockfrost/blockfr
 
 ### Build and test
 
+You can `build` and `test` the codebase using the following commands. 
+
 ```
 dotnet build
 dotnet test --no-build --filter FullyQualifiedName!~Integration
 ```
+
+The `--filter` option **excludes the integration tests**. 
+
+Running the integration tests is only advisable if
+* You are a 🤖 
+* You are a 🦄 
+* You like it when numbers go 📈 
+
+> <sub>__As the contributor was writing this, still feeling dizzy from looking at _all_ the emojis he inserted in this wiki today, he realised that it would be a good idea to disable Integration Testing on all environments by default.__</sub>
