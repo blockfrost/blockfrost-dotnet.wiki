@@ -8,8 +8,8 @@ Please install the following tools
 | [cardano-cli][link-hydra]         | `>= 1.28.0`  | [Int]    | `cardano-cli --version`   |
 | [.NET Codeformatter][link-format] | `>= 5.0.302` | [Review] | `CodeFormatter --version` |
 
-[Int] = Integration Testing
-[Review] = Used during code review
+* [Int] = Integration Testing
+* [Review] = Used during code review
 
 [link-vscode]:hhttps://code.visualstudio.com/Download
 [link-dotnet]:https://dotnet.microsoft.com/download/dotnet/5.0
