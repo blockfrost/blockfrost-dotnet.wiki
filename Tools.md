@@ -9,7 +9,7 @@ Please install the following tools
 | [.NET Codeformatter][link-format] | `>= 5.0.302` | [Review] | `CodeFormatter --version` |
 
 * [Int] = Integration Testing
-* [Review] = Used during code review
+* [Review] = Used during [code reviews](Review-Process)
 
 [link-vscode]:hhttps://code.visualstudio.com/Download
 [link-dotnet]:https://dotnet.microsoft.com/download/dotnet/5.0
