@@ -1,1 +1,1 @@
-Reviewers can `LGTM  a PR to get it merged :-)
+Reviewers can approve their review requests by commenting `LGTM` to trigger the @mmahut merge bot :-)
