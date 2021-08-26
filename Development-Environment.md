@@ -1,4 +1,4 @@
-All developers should have [tools](./01-tools) mentioned here installed on their machine.
+All developers should have [tools](Tools) mentioned here installed on their machine.
 
 ## Environment Variables
 
