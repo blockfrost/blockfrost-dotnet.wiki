@@ -12,16 +12,30 @@ Make sure the following environment variables are configured on your local machi
 
 ## Git setup
 
-### Git command-line configuration
+In case you have never worked with Git before you may want to read [Getting Started - First-Time Git Setup](https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup) in the Pro Git book. 
 
-Make sure you have configured your user with Git. This information will be used by Git.
+If you need a refresh you are not well-versed with Git then you can read the [tutorial](https://github.com/shekhargulati/git-the-missing-tutorial).
+
+### TL;DR
+
+#### Git user configuration
+
+Make sure you have configured your user with Git. 
 
 ```
 git config --global user.name "Your Fullname"
 git config --global user.email "Your  Email"
 ```
+> <sub>This is important because Git will use this information in every commit. Making an immutable record of code changes that will live forever on the blockfrost-dotnet repository... Sounds familiar?</sub>
 
-If you are not well-versed with Git then you can read the [tutorial](https://github.com/shekhargulati/git-the-missing-tutorial).
+#### Git editor configuration
+
+You can tell Git which editor you like to use when it needs you to type in a message.
+
+```
+git config --global core.editor <your_favourite_editor>
+```
+> <sub>[How to configure your_favourite_editor](https://git-scm.com/book/en/v2/Appendix-C%3A-Git-Commands-Setup-and-Config#ch_core_editor)</sub>
 
 ### Connecting to Github using SSH
 
