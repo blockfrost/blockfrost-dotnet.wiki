@@ -40,7 +40,9 @@ git config --global core.editor <your_favourite_editor>
 
 Refer to this [link](https://docs.github.com/en/free-pro-team@latest/github/authenticating-to-github/connecting-to-github-with-ssh) to setup SSH for your Github account.
 
-#### Clone the application
+## Clone the application
+
+#### Fork the repo
 
 [Fork the repository](https://github.com/blockfrost/blockfrost-dotnet/fork) and clone it using the following command.
 
@@ -50,7 +52,9 @@ cd blockfrost-dotnet/
 git status
 ```
 
-## dotnet CLI
+> You can contribute to the source repository without creating a fork. You loose  this Although you loose some flexibility though because You will miss out on some neat GitHub features provides on forked repositories
+
+## Build and Test your code
 
 #### Check your dotnet version
 
