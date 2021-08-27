@@ -1,3 +1,5 @@
+## Tools
+
 All developers should have [tools](Tools) mentioned here installed on their machine.
 
 ## Environment Variables
@@ -16,17 +18,14 @@ In case you have never worked with Git before you may want to read [Getting Star
 
 If you need a refresh you are not well-versed with Git then you can read the [tutorial](https://github.com/shekhargulati/git-the-missing-tutorial).
 
-### TL;DR
-
 #### Git user configuration
 
-Make sure you have configured your user with Git. 
+Make sure you have configured your user with Git. This is important because Git will use this information in every commit you make. 
 
 ```
 git config --global user.name "Your Fullname"
 git config --global user.email "Your  Email"
 ```
-> <sub>This is important because Git will use this information in every commit. Making an immutable record of code changes that will live forever on the blockfrost-dotnet repository... Sounds familiar?</sub>
 
 #### Git editor configuration
 
@@ -37,11 +36,11 @@ git config --global core.editor <your_favourite_editor>
 ```
 > <sub>[How to configure your_favourite_editor](https://git-scm.com/book/en/v2/Appendix-C%3A-Git-Commands-Setup-and-Config#ch_core_editor)</sub>
 
-### Connecting to Github using SSH
+#### Connecting to Github using SSH
 
 Refer to this [link](https://docs.github.com/en/free-pro-team@latest/github/authenticating-to-github/connecting-to-github-with-ssh) to setup SSH for your Github account.
 
-### Clone the application
+#### Clone the application
 
 [Fork the repository](https://github.com/blockfrost/blockfrost-dotnet/fork) and clone it using the following command.
 
@@ -53,7 +52,7 @@ git status
 
 ## dotnet CLI
 
-### Check your dotnet version
+#### Check your dotnet version
 
 ```sh
 $ dotnet --version
@@ -62,7 +61,7 @@ $ dotnet --version
 
 Verify the output meets the [requirements](https://github.com/blockfrost/blockfrost-dotnet/wiki/Tools)
 
-### Build and test
+#### Build and test
 
 You can `build` and `test` the codebase using the following commands. 
 
