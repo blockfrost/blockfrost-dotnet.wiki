@@ -722,7 +722,7 @@ var service = proider.GetRequiredService<IBlockfrostApiService>();
 ```
 
 
-## Appendix A: All paths in a list (#appendix-a)
+## Appendix A: All paths in a list {#appendix-a}
 
 ```txt
 /
@@ -808,7 +808,7 @@ var service = proider.GetRequiredService<IBlockfrostApiService>();
 ```
 
 
-## Appendix C: Conventions
+## Appendix C: Conventions {#appendix-c}
 
 ```yaml
 paths:
