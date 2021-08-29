@@ -1,6 +1,8 @@
 API Reference: [blockfrost/openapi](https://github.com/blockfrost/openapi)
 
 Current Version: `v0.1.26`
+
+Pathlist: [Appendix A](#appendix-a)
 Conventions: [Appendix C](#appendix-c-conventions)
 
 # Common
