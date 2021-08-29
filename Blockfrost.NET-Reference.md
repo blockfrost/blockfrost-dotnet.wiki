@@ -1,7 +1,7 @@
 API Reference: [blockfrost/openapi](https://github.com/blockfrost/openapi)
 
 Current Version: `v0.1.26`
-Conventions: [Appendix C](#appendix-c)
+Conventions: [Appendix C](#appendix-c-conventions)
 ## Appendix C: Conventions
 
 ```yaml
@@ -841,7 +841,7 @@ var service = proider.GetRequiredService<IBlockfrostApiService>();
 ```
 
 
-## Appendix C: Conventions [#appemdix-c]
+## Appendix C: Conventions
 
 ```yaml
 paths:
