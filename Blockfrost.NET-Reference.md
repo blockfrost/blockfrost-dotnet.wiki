@@ -841,7 +841,7 @@ var service = proider.GetRequiredService<IBlockfrostApiService>();
 ```
 
 
-## Appendix C: Conventions (#appemdix-c)
+## Appendix C: Conventions [#appemdix-c]
 
 ```yaml
 paths:
