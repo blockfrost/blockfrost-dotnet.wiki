@@ -807,25 +807,31 @@ var service = proider.GetRequiredService<IBlockfrostApiService>();
 /nutlink/tickers/{ticker}
 ```
 
-
-## Appendix C: Conventions
+## Appendix B: Block distribution route
 
 ```yaml
 paths:
-  /epochs/{number}/next:
+  /epochs/{number}/blocks/{pool_id}:
     get:
       tags:
         - Cardano » Epochs
-      summary: Listing of next epochs
-      description: Return the list of epochs following a specific epoch.
+      summary: Block distribution
+      description: Return the block minted for the epoch specified by stake pool.
       parameters:
         - in: path
           name: number
           required: true
           schema:
             type: integer
-          description: Number of the requested epoch.
+          description: Number of the epoch
           example: 225
+        - in: path
+          required: true
+          name: pool_id
+          schema:
+            type: string
+          description: Stake pool ID to filter
+          example: "pool1pu5jlj4q9w9jlxeu370a3c9myx47md5j5m2str0naunn2q3lkdy"
         - in: query
           name: count
           required: false
@@ -841,4 +847,77 @@ paths:
             type: integer
             default: 1
           description: The page number for listing the results.
+        - in: query
+          name: order
+          required: false
+          schema:
+            type: string
+            enum: [asc, desc]
+            default: asc
+          description: |
+            The ordering of items from the point of view of the blockchain,
+            not the page listing itself. By default, we return oldest first, newest last.
+      responses:
+        "200":
+          description: Return the data about the epoch
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/epoch_block_content"
+        "400":
+          $ref: "#/components/responses/bad_request"
+        "403":
+          $ref: "#/components/responses/unauthorized_error"
+        "404":
+          $ref: "#/components/responses/not_found"
+        "429":
+          $ref: "#/components/responses/overusage_limit"
+        "418":
+          $ref: "#/components/responses/autobanned"
+        "500":
+          $ref: "#/components/responses/internal_server_error"
 ```
+
+
+## Appendix C: Conventions
+
+### Deriving template identifiers
+
+We can derive template identifiers for each path in the openapi spec:
+
+Appendix B shows the `Block distribution` endpoint of the `epochs` resource. It has the following route template:
+
+* `GET /epochs/{number}/blocks/{pool_id}?count={count}&page={page}&order={order}`
+
+| Identifier | Value | Formula |
+| `{{ ResourceName }}` | `epochs` | - |
+| `{{ HttpMethod }}` | `Get` | `CAMEL_CASE ( {{ ResourceName }} )` |
+| `{{ ServiceName }}` | `Epoch` | `CAMEL_CASE ( SINGULAR ( {{ ResourceName }} ) )` |
+| `{{ #parameters }}` | `[number, pool_id, count, page, order]` |
+
+The `#parameters` define the API of the Service: 
+
+| Identifier | Value | Formula |
+| `{{ #parameters[0] }}` | `number` |  |
+
+
+
+```cs
+namespace Blockfrost.Api.Services.{{ServiceGroup}}
+{ 
+    public interface I{{ServiceName}}
+    {
+        // for routes like 
+        public Task {{HttpMethod}}{{SingularBlock}}Async
+    }
+}
+```
+
+
+Starging from `v1.0.0` the naming of service methods will be of the following form: 
+
+```cs
+namespace Blockfrost.Api.Services.[ServiceGroup].[ServiceName]
+```
+
+Lets look at the `Block distribution` endpoint
