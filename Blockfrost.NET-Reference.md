@@ -2,41 +2,6 @@ API Reference: [blockfrost/openapi](https://github.com/blockfrost/openapi)
 
 Current Version: `v0.1.26`
 Conventions: [Appendix C](#appendix-c-conventions)
-## Appendix C: Conventions
-
-```yaml
-paths:
-  /epochs/{number}/next:
-    get:
-      tags:
-        - Cardano » Epochs
-      summary: Listing of next epochs
-      description: Return the list of epochs following a specific epoch.
-      parameters:
-        - in: path
-          name: number
-          required: true
-          schema:
-            type: integer
-          description: Number of the requested epoch.
-          example: 225
-        - in: query
-          name: count
-          required: false
-          schema:
-            type: integer
-            maximum: 100
-            default: 100
-          description: The number of results displayed on one page.
-        - in: query
-          name: page
-          required: false
-          schema:
-            type: integer
-            default: 1
-          description: The page number for listing the results.
-```
-
 
 # Common
 
