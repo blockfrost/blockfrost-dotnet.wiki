@@ -722,7 +722,7 @@ var service = proider.GetRequiredService<IBlockfrostApiService>();
 ```
 
 
-## Appendix A: All paths in a list
+## Appendix A: All paths in a list (#appendix-a)
 
 ```txt
 /
