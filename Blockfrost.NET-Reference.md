@@ -2,8 +2,8 @@ API Reference: [blockfrost/openapi](https://github.com/blockfrost/openapi)
 
 Current Version: `v0.1.26`
 
-Pathlist: [Appendix A](#appendix-a)
-Conventions: [Appendix C](#appendix-c-conventions)
+* All paths: [Appendix A](#appendix-a-all-paths)
+* Conventions: [Appendix C](#appendix-c-conventions)
 
 # Common
 
@@ -722,7 +722,7 @@ var service = proider.GetRequiredService<IBlockfrostApiService>();
 ```
 
 
-## Appendix A: All paths in a list {#appendix-a}
+## Appendix A: All Paths
 
 ```txt
 /
@@ -808,7 +808,7 @@ var service = proider.GetRequiredService<IBlockfrostApiService>();
 ```
 
 
-## Appendix C: Conventions {#appendix-c}
+## Appendix C: Conventions
 
 ```yaml
 paths:
