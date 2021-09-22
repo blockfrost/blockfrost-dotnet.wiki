@@ -1,7 +1,5 @@
 ## Services
 
-### Http Operations
-
 ### Method Names
 
 |Step|Result||
@@ -18,6 +16,8 @@
 ### Method parameters
 
 ### Return types
+
+### Http Operations
 
 ## Models
 
