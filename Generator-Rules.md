@@ -1,4 +1,9 @@
+## Services
+
+### Http Operations
+
 ### Method Names
+
 |Step|Result||
 |-|-|-|
 | - | `/accounts/{stake_address}/addresses`| |
@@ -10,5 +15,16 @@
 | PASCAL_CASE | `['Get','Addresses','Async']` |  |
 | JOIN | `GetAddressesAsync` |  |
 
+### Method parameters
+
+### Return types
+
+## Models
+
+### Arrays, Objects, Enums
+
 ### Model Names
 
+### Property Names
+
+### IEquatable<TModel>
