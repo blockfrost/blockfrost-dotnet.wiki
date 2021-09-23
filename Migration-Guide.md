@@ -1,81 +1,42 @@
-## Migrating to v1
+## Migrating to v0.1
 
-[PR #??](#) introduced major changes to the API breaking existing implementations. Below is a list of changes and the associated steps to take to resolve them.
+**Updating to `v0.1` might break existing code.**
 
-### Major changes
+[PR #50](https://github.com/blockfrost/blockfrost-dotnet/pull/50) introduced important changes to the API. Two new services `IHealthService` and `IMetricsService` have been added and related methods on `IBlockfrostService` have been extracted into these interfaces. See [Appendix A](#appendix-a) for an overview of the affected methods.
 
-#### Introducing IHealthService and IMetricsService 
+### Add Migration Extensions
 
-Two new service interfaces `IHealthService` and `IMetricsService` have been added and related methods on `IBlockfrostService` have been extracted into these interfaces. 
-
-##### Old IBlockfrostService
+Add the migration extensions to resolve the most common migration issues.
 
 ```cs
-public partial interface IBlockfrostService
+using Blockfrost.Api.Migrate;
+```
+
+Your code will work again after adding this, but you will still have to migrate to the new API.
+
+### Migrate to the new API
+A new interface `IMigrationService<T>` has been introduced to help transitioning to V1. 
+
+```cs
+public interface IServiceMigration<TNewService> : IBlockfrostService where TNewService : IBlockfrostService
 {
-    string Network { get; }
-
-    // extracted to IHealthService.GetApiInfoAsync()
-    Task<InfoResponse> GetInfoAsync(); 
-    Task<InfoResponse> GetInfoAsync(CancellationToken cancellationToken);
-
-    // extracted to IHealthService.GetHealthClockAsync()
-    Task<ClockResponse> GetClockAsync();
-    Task<ClockResponse> GetClockAsync(CancellationToken cancellationToken);
-
-    // extracted to IHealthService.GetHealthAsync()
-    Task<HealthResponse> GetHealthAsync();
-    Task<HealthResponse> GetHealthAsync(CancellationToken cancellationToken);
-
-    // extracted to IMetricsService.GetMetricsAsync()
-    Task<ICollection<MetricResponse>> GetMetricsAsync();
-    Task<ICollection<MetricResponse>> GetMetricsAsync(CancellationToken cancellationToken);
-    
-    // extracted to IMetricsService.GetEndpointsAsync()
-    Task<ICollection<MetricsEndpointResponse>> EndpointsAsync();
-    Task<ICollection<MetricsEndpointResponse>> EndpointsAsync();
+    TNewService V1 { get; set; }
 }
 ```
 
-##### New interfaces in V1
+Every *old* service uses this interface to provide a reference to it's *new* implementation via the `V1` property.
 
 ```cs
-public partial interface IHealthService
-{
-    // pulled from IBlockfrostService.GetInfoAsync()
-    Task<ApiInfoResponse> GetApiInfoAsync(); 
-    Task<ApiInfoResponse> GetApiInfoAsync(CancellationToken cancellationToken);
+IAddressService _service;
 
-    // pulled from IBlockfrostService.GetClock()
-    Task<HealthClockResponse> GetHealthClockAsync();
-    Task<HealthClockResponse> GetHealthClockAsync(CancellationToken cancellationToken);
+// old
+var health = _service.HealthAsync();
 
-    // extracted to IHealthService.GetHealthAsync()
-    Task<HealthResponse> GetHealthAsync();
-    Task<HealthResponse> GetHealthAsync(CancellationToken cancellationToken);
-}
-
-public partial interface IMetricsService
-{
-    // pulled in from IBlockfrostService.GetMetricsAsync()
-    Task<MetricsResponseCollection> GetMetricsAsync();
-    Task<MetricsResponseCollection> GetMetricsAsync(CancellationToken cancellationToken);
-    
-    Task<MetricsEndpointsResponseCollection> GetEndpointsAsync();
-    Task<MetricsEndpointsResponseCollection> GetEndpointsAsync(CancellationToken cancellationToken);
-}
-
-public partial interface IBlockfrostService
-{
-    string Network { get; }
-
-    // pulled up from ABlockfrostService
-    string BaseUrl { get; set; }
-
-    // pulled up from ABlockfrostService
-    bool ReadResponseAsString { get; set; }
-}
+// new
+var health = _service.V1.Health.GetHealthAsync();
 ```
+
+> Note that all methods on the new services have a `Get` or `Post` prefix, depending on their used http method.
 
 ### Minor changes
 
@@ -90,7 +51,10 @@ To reflect the blockfrost.io OpenApi Specification more closely, a new set of Mo
 public partial class AccountService : IAccountService { }
 
 // new 
-public partial class AccountsService : IAccountsService { }
+public partial class AccountsService : IAccountsService { 
+    public IHealthService Health { get; set; }
+    public IMetricsService Metrics { get; set; }
+}
 ```
 
 ##### Clearer Method Signatures
@@ -111,40 +75,47 @@ Task<AccountAddressesContentResponseCollection> GetAddressesAsync(string stake_a
 public partial class AccountAddressesContentResponseCollection : Collection<AccountAddressesContentResponse> { }
 ```
 
+Please update your code accordingly.
 
-#### IMigrationService interface
+### Appendix A
 
-A new interface `IMigrationService<T>` has been introduced to help transitioning to V1. 
+#### Old IBlockfrostService
+
+> Methods with cancellation support (`CancellationToken`) are not listed for brevity. They too have moved to the new interfaces. 
 
 ```cs
-public interface IServiceMigration<TNewService> : IBlockfrostService where TNewService : IBlockfrostService
+public partial interface IBlockfrostService
 {
-    public TNewService V1 { get; set; }
+    string Network { get; }
+
+    Task<InfoResponse> GetInfoAsync(); 
+    Task<ClockResponse> GetClockAsync();
+    Task<HealthResponse> GetHealthAsync();
+    Task<ICollection<MetricResponse>> GetMetricsAsync();
+    Task<ICollection<MetricsEndpointResponse>> EndpointsAsync();
 }
 ```
 
-Every *old* service uses this interface to provide a reference to it's *new* implementation via the `V1` property.
+#### New interfaces in V1
 
 ```cs
-// get new service from old service
-ITransactionService transactionService = _services.GetRequiredService<ITransactionService>();
-ITransactionsService transactionsService = ((IMigrationService<ITransactionsService>)transactionService).V1;
-var txs = await transactionsService.GetTxsAsync(hash);
-```
-
-#### Obsolete Services and a way to transition
-
-The old Service Interfaces have a new property `V1` pointing to the new service interface: 
-
-```cs
-public partial interface IAccountService : IBlockfrostService
+interface IHealthService
 {
-    IAccountsService V1 { get; set; }
+    Task<ApiInfoResponse> GetApiInfoAsync(); 
+    Task<HealthResponse> GetHealthAsync();
+    Task<HealthClockResponse> GetHealthClockAsync();
+}
+
+interface IMetricsService
+{
+    Task<MetricsResponseCollection> GetMetricsAsync();
+    Task<MetricsEndpointsResponseCollection> GetEndpointsAsync();
+}
+
+interface IBlockfrostService
+{
+    string Network { get; set; }
+    string BaseUrl { get; set; }
+    bool ReadResponseAsString { get; set; }
 }
 ```
-
-
-
-
-
-####
