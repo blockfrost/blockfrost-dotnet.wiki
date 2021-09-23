@@ -15,7 +15,8 @@ using Blockfrost.Api.Migrate.Extensions;
 Your code will work again after adding this, but you will still have to migrate to the new API.
 
 ### Migrate to the new API
-A new interface `IMigrationService<T>` has been introduced to help transitioning to V1. 
+
+A new interface `IMigrationService<T>` has been introduced to help transitioning to V1.
 
 ```cs
 public interface IServiceMigration<TNewService> : IBlockfrostService where TNewService : IBlockfrostService
