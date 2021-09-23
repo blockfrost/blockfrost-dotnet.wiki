@@ -36,7 +36,7 @@ var health = _service.HealthAsync();
 var health = _service.V1.Health.GetHealthAsync();
 ```
 
-> Note that all methods on the new services have a `Get` or `Post` prefix, depending on their used http method.
+> Note that all methods on the new services have a `Get` or `Post` prefix, depending on their HTTP method.
 
 ### Minor changes
 
