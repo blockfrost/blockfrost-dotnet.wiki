@@ -9,7 +9,7 @@
 Add the migration extensions to resolve the most common migration issues.
 
 ```cs
-using Blockfrost.Api.Migrate;
+using Blockfrost.Api.Migrate.Extensions;
 ```
 
 Your code will work again after adding this, but you will still have to migrate to the new API.
