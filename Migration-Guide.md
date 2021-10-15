@@ -1,49 +1,14 @@
-## Migrating to v0.1
+## Migrating to v1
 
-**Updating to `v0.1` might break existing code.**
+**Updating to `v1` might break existing code.**
 
-[PR #50](https://github.com/blockfrost/blockfrost-dotnet/pull/50) introduced important changes to the API. Two new services `IHealthService` and `IMetricsService` have been added and related methods on `IBlockfrostService` have been extracted into these interfaces. See [Appendix A](#appendix-a) for an overview of the affected methods.
+[PR #50](https://github.com/blockfrost/blockfrost-dotnet/pull/50), [PR #54](https://github.com/blockfrost/blockfrost-dotnet/pull/54) and [PR #59](https://github.com/blockfrost/blockfrost-dotnet/pull/59) introduced important changes to the API. Two new services `IHealthService` and `IMetricsService` have been added and related methods on `IBlockfrostService` have been extracted into these interfaces. See [Appendix A](#appendix-a) for an overview of the affected methods.
 
-### Add Migration Extensions
+Additionally outdated model and service classes have been removed. Please review your existing implementations and update your source code to use the new Service Interfaces (pluralized service names).
 
-Add the migration extensions to resolve the most common migration issues.
+#### New Service Naming Conventions
 
-```cs
-using Blockfrost.Api.Migrate.Extensions;
-```
-
-Your code will work again after adding this, but you will still have to migrate to the new API.
-
-### Migrate to the new API
-
-A new interface `IMigrationService<T>` has been introduced to help transitioning to V1.
-
-```cs
-public interface IServiceMigration<TNewService> : IBlockfrostService where TNewService : IBlockfrostService
-{
-    TNewService V1 { get; set; }
-}
-```
-
-Every *old* service uses this interface to provide a reference to it's *new* implementation via the `V1` property.
-
-```cs
-IAddressService _service;
-
-// old
-var health = _service.HealthAsync();
-
-// new
-var health = _service.V1.Health.GetHealthAsync();
-```
-
-> Note that all methods on the new services have a `Get` or `Post` prefix, depending on their HTTP method.
-
-### Minor changes
-
-#### Service Naming Conventions
-
-To reflect the blockfrost.io OpenApi Specification more closely, a new set of Model classes, Service classes and Service interfaces has been introduced.
+To reflect the blockfrost.io OpenApi Specification more closely, a new set of Models and Service interfaces have been introduced.
 
 ##### Pluralized Service Name
 
@@ -82,7 +47,7 @@ Please update your code accordingly.
 
 #### Old IBlockfrostService
 
-> Methods with cancellation support (`CancellationToken`) are not listed for brevity. They too have moved to the new interfaces. 
+> In v1, every method has cancellation support. 
 
 ```cs
 public partial interface IBlockfrostService
